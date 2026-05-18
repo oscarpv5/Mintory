@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -58,4 +59,10 @@ dependencies {
 
     // Glide (Para cargar las imágenes y portadas)
     implementation("com.github.bumptech.glide:glide:4.16.0")
+
+    // Gestor de versiones
+    implementation(platform("com.google.firebase:firebase-bom:34.13.0"))
+
+    // Herramienta de Login
+    implementation("com.google.firebase:firebase-auth")
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "176223779991",
+    "project_id": "mintory-c1f66",
+    "storage_bucket": "mintory-c1f66.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:176223779991:android:1b841fd6e155c80e15fdd2",
+        "android_client_info": {
+          "package_name": "com.oscar.mintory"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB7SH4Tm4VOsm1xTMixf1lQZJRqb6C6mgE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
