@@ -114,7 +114,9 @@ public class AddArticuloActivity extends AppCompatActivity {
      * @param query Título o ISBN del libro a buscar.
      */
     private void buscarLibros(String query) {
-        RetrofitClient.getApi().searchBooks(query).enqueue(new Callback<GoogleBooksResponse>() {
+        String apiKey = "AIzaSyBoyyOvzMga634-mcMRpMWjegFyaUYD6ZQ";
+
+        RetrofitClient.getApi().searchBooks(query, apiKey).enqueue(new Callback<GoogleBooksResponse>() {
             @Override
             public void onResponse(Call<GoogleBooksResponse> call, Response<GoogleBooksResponse> response) {
                 if (response.isSuccessful() && response.body() != null && response.body().items != null) {
