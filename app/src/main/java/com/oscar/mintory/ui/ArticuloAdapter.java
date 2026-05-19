@@ -4,6 +4,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.RatingBar; // NUEVO IMPORT
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -30,7 +31,6 @@ public class ArticuloAdapter extends RecyclerView.Adapter<ArticuloAdapter.Articu
     @NonNull
     @Override
     public ArticuloHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        // Aquí convertimos en código el diseño XML que creamos en el paso anterior
         View itemView = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_articulo, parent, false);
         return new ArticuloHolder(itemView);
@@ -44,6 +44,7 @@ public class ArticuloAdapter extends RecyclerView.Adapter<ArticuloAdapter.Articu
         holder.txtTitulo.setText(articuloActual.getTitulo());
         holder.txtAutor.setText(articuloActual.getAutorODesarrolladora());
         holder.txtEstado.setText(articuloActual.getEstado());
+        holder.rbValoracion.setRating(articuloActual.getValoracion());
 
         // Usamos la librería Glide para descargar y mostrar la carátula
         Glide.with(holder.itemView.getContext())
@@ -53,10 +54,8 @@ public class ArticuloAdapter extends RecyclerView.Adapter<ArticuloAdapter.Articu
 
         // Configuramos qué pasa cuando hacemos clic en toda la tarjeta (itemView)
         holder.itemView.setOnClickListener(v -> {
-            // Comprobamos que el listener exista y que la posición sea válida
             int posicionActual = holder.getAdapterPosition();
             if (listener != null && posicionActual != RecyclerView.NO_POSITION) {
-                // Le pasamos el artículo clicado a nuestra MainActivity
                 listener.onItemClick(listaArticulos.get(posicionActual));
             }
         });
@@ -67,33 +66,26 @@ public class ArticuloAdapter extends RecyclerView.Adapter<ArticuloAdapter.Articu
         return listaArticulos.size();
     }
 
-    // Metodo para obtener un artículo específico de la lista.
     public Articulo getArticuloEn(int posicion) {
         return listaArticulos.get(posicion);
     }
 
-    // Metodo vital para actualizar la lista cuando la Base de Datos cambie
     public void setArticulos(List<Articulo> articulos) {
         this.listaCompleta = new ArrayList<>(articulos);
-        this.listaArticulos = new ArrayList<>(articulos); // Inicialmente mostramos todos
+        this.listaArticulos = new ArrayList<>(articulos);
         notifyDataSetChanged();
     }
     public void filtrar(String textoBusqueda, String categoria) {
         List<Articulo> listaFiltrada = new ArrayList<>();
 
-        // Nos aseguramos de que los parámetros no sean nulos para evitar errores
         String busquedaSegura = (textoBusqueda != null) ? textoBusqueda.toLowerCase() : "";
         String categoriaSegura = (categoria != null) ? categoria : "Todos";
 
         for (Articulo articulo : listaCompleta) {
-            // Obtenemos los datos del artículo con seguridad
             String tituloArticulo = (articulo.getTitulo() != null) ? articulo.getTitulo().toLowerCase() : "";
             String tipoArticulo = (articulo.getTipo() != null) ? articulo.getTipo() : "";
 
-            // Comprobamos si el título coincide
             boolean coincideTexto = tituloArticulo.contains(busquedaSegura);
-
-            // Comprobamos la categoría (evitando el error de equals con nulos)
             boolean coincideCategoria = categoriaSegura.equalsIgnoreCase("Todos") ||
                     tipoArticulo.trim().equalsIgnoreCase(categoriaSegura.trim());
 
@@ -106,12 +98,12 @@ public class ArticuloAdapter extends RecyclerView.Adapter<ArticuloAdapter.Articu
         notifyDataSetChanged();
     }
 
-    // Clase interna que guarda las referencias a las vistas del XML para no buscarlas constantemente
     class ArticuloHolder extends RecyclerView.ViewHolder {
         private TextView txtTitulo;
         private TextView txtAutor;
         private TextView txtEstado;
         private ImageView imgCaratula;
+        private RatingBar rbValoracion;
 
         public ArticuloHolder(View itemView) {
             super(itemView);
@@ -119,6 +111,7 @@ public class ArticuloAdapter extends RecyclerView.Adapter<ArticuloAdapter.Articu
             txtAutor = itemView.findViewById(R.id.txtAutor);
             txtEstado = itemView.findViewById(R.id.txtEstado);
             imgCaratula = itemView.findViewById(R.id.imgCaratula);
+            rbValoracion = itemView.findViewById(R.id.rbValoracionLista);
         }
     }
 }

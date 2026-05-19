@@ -64,5 +64,19 @@
             app:layout_constraintStart_toEndOf="@+id/imgCaratula"
             app:layout_constraintTop_toBottomOf="@+id/txtAutor" />
 
+        <RatingBar
+            android:id="@+id/rbValoracionLista"
+            style="?android:attr/ratingBarStyleSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:isIndicator="true"
+            android:numStars="5"
+            android:progressTint="#FFD700"
+            android:stepSize="0.5"
+            app:layout_constraintBottom_toBottomOf="@+id/txtEstado"
+            app:layout_constraintStart_toEndOf="@+id/txtEstado"
+            app:layout_constraintTop_toTopOf="@+id/txtEstado" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>
