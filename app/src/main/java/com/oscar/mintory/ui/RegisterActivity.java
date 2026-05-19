@@ -12,11 +12,10 @@ import com.oscar.mintory.R;
 
 public class RegisterActivity extends AppCompatActivity {
 
-    private TextInputEditText etEmail, etPassword;
+    private TextInputEditText etEmail, etPassword, etConfirmPassword;
     private Button btnRegistrar;
     private TextView txtIrALogin;
 
-    // El objeto principal de Firebase Authentication
     private FirebaseAuth mAuth;
 
     @Override
@@ -24,24 +23,28 @@ public class RegisterActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
 
-        // Inicializamos Firebase Auth
         mAuth = FirebaseAuth.getInstance();
 
         etEmail = findViewById(R.id.etRegEmail);
         etPassword = findViewById(R.id.etRegPassword);
+        etConfirmPassword = findViewById(R.id.etRegConfirmPassword);
         btnRegistrar = findViewById(R.id.btnRegistrar);
         txtIrALogin = findViewById(R.id.txtIrALogin);
 
-        // Volver a la pantalla de Login si el usuario ya tiene cuenta
         txtIrALogin.setOnClickListener(v -> finish());
 
-        // Lógica de registro
         btnRegistrar.setOnClickListener(v -> {
             String email = etEmail.getText().toString().trim();
             String password = etPassword.getText().toString().trim();
+            String confirmPassword = etConfirmPassword.getText().toString().trim();
 
-            if (email.isEmpty() || password.isEmpty()) {
+            if (email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
                 Toast.makeText(this, "Por favor, rellena todos los campos", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (!password.equals(confirmPassword)) {
+                Toast.makeText(this, "Las contraseñas no coinciden", Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -50,12 +53,10 @@ public class RegisterActivity extends AppCompatActivity {
                 return;
             }
 
-            // Llamada a Firebase para crear el usuario
             mAuth.createUserWithEmailAndPassword(email, password)
                     .addOnCompleteListener(this, task -> {
                         if (task.isSuccessful()) {
                             Toast.makeText(this, "¡Cuenta creada con éxito!", Toast.LENGTH_SHORT).show();
-                            // Si se registra bien, lo mandamos a la pantalla principal
                             startActivity(new Intent(RegisterActivity.this, MainActivity.class));
                             finish();
                         } else {

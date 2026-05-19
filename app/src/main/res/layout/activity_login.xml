@@ -12,11 +12,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="80dp"
-        android:text="¡Hola de nuevo!"
+        android:text="¡Bienvenid@s a Mintory!"
         android:textSize="32sp"
         android:textStyle="bold"
         android:textColor="#212121"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
@@ -24,10 +25,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="Inicia sesión para acceder a Mintory"
+        android:text="Inicia sesión para acceder a la app de los coleccionistas"
         android:textSize="14sp"
         android:textColor="#757575"
+        android:textAlignment="center"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/txtLogTitulo" />
 
     <com.google.android.material.textfield.TextInputLayout
