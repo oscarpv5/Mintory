@@ -28,8 +28,12 @@ public class ArticuloViewModel extends AndroidViewModel {
         return todosLosArticulos;
     }
 
+    public void insertar(Articulo articulo, ArticuloRepository.InsercionCallback callback) {
+        repository.insertar(articulo, callback);
+    }
+
     public void insertar(Articulo articulo) {
-        repository.insertar(articulo);
+        repository.insertar(articulo, null);
     }
 
     public void eliminar(Articulo articulo) {

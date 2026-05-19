@@ -30,11 +30,28 @@ public class ArticuloRepository {
         return articuloDao.obtenerPorEstado(estado, userId);
     }
 
-    // Métodos para escribir datos
-    public void insertar(Articulo articulo) {
+    public interface InsercionCallback {
+        void onExito();
+        void onDuplicado();
+    }
+
+    public void insertar(Articulo articulo, InsercionCallback callback) {
         databaseWriteExecutor.execute(() -> {
-            articuloDao.insertar(articulo);
+            int cantidad = articuloDao.comprobarSiExiste(articulo.getTitulo(), articulo.getUserId());
+
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                if (cantidad > 0) {
+                    if (callback != null) callback.onDuplicado();
+                } else {
+                    databaseWriteExecutor.execute(() -> articuloDao.insertar(articulo));
+                    if (callback != null) callback.onExito();
+                }
+            });
         });
+    }
+
+    public void insertar(Articulo articulo) {
+        insertar(articulo, null);
     }
 
     public void actualizar(Articulo articulo) {

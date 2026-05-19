@@ -12,6 +12,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.oscar.mintory.R;
+import com.oscar.mintory.data.ArticuloRepository;
 import com.oscar.mintory.data.api.RetrofitClient;
 import com.oscar.mintory.data.api.RawgRetrofitClient;
 import com.oscar.mintory.model.Articulo;
@@ -60,32 +61,34 @@ public class AddArticuloActivity extends AppCompatActivity {
         // Enlazamos los componentes de la vista con nuestras variables de Java
         etBuscador = findViewById(R.id.etBuscador);
         btnBuscar = findViewById(R.id.btnBuscar);
-        btnVolver = findViewById(R.id.btnVolver); // NUEVO: Enlazamos el botón de volver
+        btnVolver = findViewById(R.id.btnVolver);
         radioLibro = findViewById(R.id.radioLibro);
 
-        // --- CONFIGURACIÓN DEL RECYCLERVIEW ---
-        // Enlazamos el RecyclerView del XML y le asignamos un diseño lineal
         recyclerResultados = findViewById(R.id.recyclerResultados);
         recyclerResultados.setLayoutManager(new LinearLayoutManager(this));
 
-        // Inicializamos el adaptador y lo conectamos al RecyclerView
         resultadoAdapter = new ResultadoAdapter();
         recyclerResultados.setAdapter(resultadoAdapter);
 
-        // Configuramos el listener del adaptador para cuando el usuario pulse "+ Añadir" en un resultado
         resultadoAdapter.setOnItemClickListener(articuloSeleccionado -> {
-            // Insertamos el artículo seleccionado en la base de datos local
-            articuloViewModel.insertar(articuloSeleccionado);
-            Toast.makeText(this, "¡" + articuloSeleccionado.getTitulo() + " añadido!", Toast.LENGTH_SHORT).show();
-            // Finalizamos la actividad para volver al catálogo principal
-            finish();
+            articuloViewModel.insertar(articuloSeleccionado, new ArticuloRepository.InsercionCallback() {
+                @Override
+                public void onExito() {
+                    Toast.makeText(AddArticuloActivity.this, "¡" + articuloSeleccionado.getTitulo() + " añadido!", Toast.LENGTH_SHORT).show();
+                    finish(); // Solo volvemos al catálogo si se ha guardado bien
+                }
+
+                @Override
+                public void onDuplicado() {
+                    Toast.makeText(AddArticuloActivity.this, "Ya tienes este artículo en tu inventario", Toast.LENGTH_LONG).show();
+                }
+            });
         });
 
         // Configuramos el listener del botón de búsqueda
         btnBuscar.setOnClickListener(v -> {
             String consulta = etBuscador.getText().toString().trim();
             if (!consulta.isEmpty()) {
-                // Determinamos qué servicio de API consultar según la opción seleccionada
                 if (radioLibro.isChecked()) {
                     buscarLibros(consulta);
                 } else {
@@ -96,25 +99,18 @@ public class AddArticuloActivity extends AppCompatActivity {
             }
         });
 
-        // NUEVO: Configuramos el listener del botón de cancelar/volver
+        // Configuramos el listener del botón de cancelar/volver
         btnVolver.setOnClickListener(v -> {
-            finish(); // Cierra esta actividad y regresa a la anterior (MainActivity)
+            finish();
         });
     }
 
-    /**
-     * Metodo para hacer que la flecha de "Atrás" de la barra superior funcione
-     */
     @Override
     public boolean onSupportNavigateUp() {
-        finish(); // Cierra la actividad al pulsar la flecha de arriba
+        finish();
         return true;
     }
 
-    /**
-     * Realiza una petición asíncrona a la API de Google Books para obtener múltiples libros.
-     * @param query Título o ISBN del libro a buscar.
-     */
     private void buscarLibros(String query) {
         String apiKey = "AIzaSyBoyyOvzMga634-mcMRpMWjegFyaUYD6ZQ";
 
@@ -124,24 +120,18 @@ public class AddArticuloActivity extends AppCompatActivity {
                 if (response.isSuccessful() && response.body() != null && response.body().items != null) {
 
                     List<Articulo> listaResultados = new ArrayList<>();
-
-                    // Obtenemos el UID del usuario logueado actualmente
                     FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
                     String userId = (currentUser != null) ? currentUser.getUid() : "";
 
-                    // Recorremos la lista de resultados de la API para transformarlos en objetos Articulo
                     for (BookItem item : response.body().items) {
                         String titulo = item.volumeInfo.title;
                         String autor = (item.volumeInfo.authors != null) ? item.volumeInfo.authors.get(0) : "Autor desconocido";
                         String fecha = (item.volumeInfo.publishedDate != null) ? item.volumeInfo.publishedDate : "N/A";
                         String imagen = (item.volumeInfo.imageLinks != null) ? item.volumeInfo.imageLinks.thumbnail.replace("http:", "https:") : "";
 
-                        // Creamos el objeto incluyendo el userId al final
                         Articulo nuevoLibro = new Articulo(titulo, autor, fecha, imagen, "Hoy", 0.0f, "Pendiente", "Libro", userId);
                         listaResultados.add(nuevoLibro);
                     }
-
-                    // Enviamos la lista completa al adaptador para que la muestre
                     resultadoAdapter.setResultados(listaResultados);
 
                 } else {
@@ -156,12 +146,7 @@ public class AddArticuloActivity extends AppCompatActivity {
         });
     }
 
-    /**
-     * Realiza una petición asíncrona a la API de RAWG para obtener múltiples videojuegos.
-     * @param query Título del videojuego a buscar.
-     */
     private void buscarVideojuegos(String query) {
-        // Clave de API necesaria para autenticar las peticiones en RAWG
         String apiKey = "c3741dbe6d7d4c66a82df4e756959492";
 
         RawgRetrofitClient.getApi().searchGames(apiKey, query).enqueue(new Callback<RawgResponse>() {
@@ -170,24 +155,18 @@ public class AddArticuloActivity extends AppCompatActivity {
                 if (response.isSuccessful() && response.body() != null && response.body().results != null) {
 
                     List<Articulo> listaResultados = new ArrayList<>();
-
-                    // Obtenemos el UID del usuario logueado actualmente
                     FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
                     String userId = (currentUser != null) ? currentUser.getUid() : "";
 
-                    // Recorremos los resultados obtenidos de la API RAWG
                     for (GameItem item : response.body().results) {
                         String titulo = item.name;
-                        String desarrolladora = "Estudio desconocido"; // RAWG requiere otra petición para la desarrolladora, usamos un genérico
+                        String desarrolladora = "Estudio desconocido";
                         String fecha = (item.released != null) ? item.released : "N/A";
                         String imagen = (item.background_image != null) ? item.background_image : "";
 
-                        // Creamos el objeto incluyendo el userId al final
                         Articulo nuevoJuego = new Articulo(titulo, desarrolladora, fecha, imagen, "Hoy", 0.0f, "Pendiente", "Videojuego", userId);
                         listaResultados.add(nuevoJuego);
                     }
-
-                    // Actualizamos el adaptador con la lista de videojuegos encontrados
                     resultadoAdapter.setResultados(listaResultados);
 
                 } else {

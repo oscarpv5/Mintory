@@ -26,4 +26,6 @@ public interface ArticuloDao {
 
     @Query("SELECT * FROM articulos WHERE estado = :estadoFiltro AND userId = :userId")
     LiveData<List<Articulo>> obtenerPorEstado(String estadoFiltro, String userId);
+    @Query("SELECT COUNT(*) FROM articulos WHERE titulo = :titulo AND userId = :userId")
+    int comprobarSiExiste(String titulo, String userId);
 }
