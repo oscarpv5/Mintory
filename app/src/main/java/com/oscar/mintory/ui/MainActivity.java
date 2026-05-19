@@ -2,6 +2,7 @@ package com.oscar.mintory.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.firebase.auth.FirebaseAuth;
 import com.oscar.mintory.R;
 import com.oscar.mintory.model.Articulo;
 
@@ -19,6 +21,7 @@ public class MainActivity extends AppCompatActivity {
 
     private ArticuloViewModel articuloViewModel;
     private ArticuloAdapter adapter;
+    private Button btnLogout;
 
     // Variables para recordar el estado de los filtros
     private String textoBusquedaActual = "";
@@ -28,6 +31,18 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        btnLogout = findViewById(R.id.btnLogout);
+        btnLogout.setOnClickListener(v -> {
+            FirebaseAuth.getInstance().signOut();
+
+            Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+            startActivity(intent);
+            finish();
+        });
 
         // CONFIGURACIÓN DEL RECYCLERVIEW Y ADAPTADOR
         RecyclerView recyclerView = findViewById(R.id.recyclerView);
