@@ -3,6 +3,8 @@ package com.oscar.mintory.ui;
 import android.app.Application;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.oscar.mintory.data.ArticuloRepository;
 import com.oscar.mintory.model.Articulo;
 import java.util.List;
@@ -15,7 +17,11 @@ public class ArticuloViewModel extends AndroidViewModel {
     public ArticuloViewModel(Application application) {
         super(application);
         repository = new ArticuloRepository(application);
-        todosLosArticulos = repository.getTodosLosArticulos();
+
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        String userId = (user != null) ? user.getUid() : "";
+
+        todosLosArticulos = repository.getTodosLosArticulos(userId);
     }
 
     public LiveData<List<Articulo>> getTodosLosArticulos() {

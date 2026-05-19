@@ -10,7 +10,6 @@ import java.util.concurrent.Executors;
 public class ArticuloRepository {
 
     private ArticuloDao articuloDao;
-    private LiveData<List<Articulo>> todosLosArticulos;
 
     // Usamos un ExecutorService para correr las operaciones de base de datos en segundo plano
     private static final int NUMBER_OF_THREADS = 4;
@@ -21,19 +20,17 @@ public class ArticuloRepository {
     public ArticuloRepository(Application application) {
         AppDatabase db = AppDatabase.getDatabase(application);
         articuloDao = db.articuloDao();
-        todosLosArticulos = articuloDao.obtenerTodos();
     }
 
-    // Métodos para leer datos (LiveData ya se ejecuta en segundo plano por defecto)
-    public LiveData<List<Articulo>> getTodosLosArticulos() {
-        return todosLosArticulos;
+    public LiveData<List<Articulo>> getTodosLosArticulos(String userId) {
+        return articuloDao.obtenerTodos(userId);
     }
 
-    public LiveData<List<Articulo>> getArticulosPorEstado(String estado) {
-        return articuloDao.obtenerPorEstado(estado);
+    public LiveData<List<Articulo>> getArticulosPorEstado(String estado, String userId) {
+        return articuloDao.obtenerPorEstado(estado, userId);
     }
 
-    // Métodos para escribir datos (Deben ir en el ExecutorService)
+    // Métodos para escribir datos
     public void insertar(Articulo articulo) {
         databaseWriteExecutor.execute(() -> {
             articuloDao.insertar(articulo);

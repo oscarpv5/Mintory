@@ -9,6 +9,8 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.oscar.mintory.R;
 import com.oscar.mintory.data.api.RetrofitClient;
 import com.oscar.mintory.data.api.RawgRetrofitClient;
@@ -123,6 +125,10 @@ public class AddArticuloActivity extends AppCompatActivity {
 
                     List<Articulo> listaResultados = new ArrayList<>();
 
+                    // Obtenemos el UID del usuario logueado actualmente
+                    FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+                    String userId = (currentUser != null) ? currentUser.getUid() : "";
+
                     // Recorremos la lista de resultados de la API para transformarlos en objetos Articulo
                     for (BookItem item : response.body().items) {
                         String titulo = item.volumeInfo.title;
@@ -130,8 +136,8 @@ public class AddArticuloActivity extends AppCompatActivity {
                         String fecha = (item.volumeInfo.publishedDate != null) ? item.volumeInfo.publishedDate : "N/A";
                         String imagen = (item.volumeInfo.imageLinks != null) ? item.volumeInfo.imageLinks.thumbnail.replace("http:", "https:") : "";
 
-                        // Creamos el objeto con categoría "Libro" y lo añadimos a la lista temporal
-                        Articulo nuevoLibro = new Articulo(titulo, autor, fecha, imagen, "Hoy", 0.0f, "Pendiente", "Libro");
+                        // Creamos el objeto incluyendo el userId al final
+                        Articulo nuevoLibro = new Articulo(titulo, autor, fecha, imagen, "Hoy", 0.0f, "Pendiente", "Libro", userId);
                         listaResultados.add(nuevoLibro);
                     }
 
@@ -165,6 +171,10 @@ public class AddArticuloActivity extends AppCompatActivity {
 
                     List<Articulo> listaResultados = new ArrayList<>();
 
+                    // Obtenemos el UID del usuario logueado actualmente
+                    FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+                    String userId = (currentUser != null) ? currentUser.getUid() : "";
+
                     // Recorremos los resultados obtenidos de la API RAWG
                     for (GameItem item : response.body().results) {
                         String titulo = item.name;
@@ -172,8 +182,8 @@ public class AddArticuloActivity extends AppCompatActivity {
                         String fecha = (item.released != null) ? item.released : "N/A";
                         String imagen = (item.background_image != null) ? item.background_image : "";
 
-                        // Creamos el objeto con categoría "Videojuego" y lo añadimos a la lista temporal
-                        Articulo nuevoJuego = new Articulo(titulo, desarrolladora, fecha, imagen, "Hoy", 0.0f, "Pendiente", "Videojuego");
+                        // Creamos el objeto incluyendo el userId al final
+                        Articulo nuevoJuego = new Articulo(titulo, desarrolladora, fecha, imagen, "Hoy", 0.0f, "Pendiente", "Videojuego", userId);
                         listaResultados.add(nuevoJuego);
                     }
 

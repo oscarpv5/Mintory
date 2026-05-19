@@ -21,11 +21,9 @@ public interface ArticuloDao {
     @Delete
     void eliminar(Articulo articulo);
 
-    // Obtener el inventario
-    @Query("SELECT * FROM articulos ORDER BY titulo ASC")
-    LiveData<List<Articulo>> obtenerTodos();
+    @Query("SELECT * FROM articulos WHERE userId = :userId ORDER BY titulo ASC")
+    LiveData<List<Articulo>> obtenerTodos(String userId);
 
-    // Filtro inteligente por estado (ej: solo los "Pendientes")
-    @Query("SELECT * FROM articulos WHERE estado = :estadoFiltro")
-    LiveData<List<Articulo>> obtenerPorEstado(String estadoFiltro);
+    @Query("SELECT * FROM articulos WHERE estado = :estadoFiltro AND userId = :userId")
+    LiveData<List<Articulo>> obtenerPorEstado(String estadoFiltro, String userId);
 }
