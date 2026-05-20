@@ -1,6 +1,5 @@
 package com.oscar.mintory.ui;
 
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,6 +21,7 @@ public class ResultadoAdapter extends RecyclerView.Adapter<ResultadoAdapter.Resu
 
     public interface OnItemClickListener {
         void onAñadirClick(Articulo articulo);
+        void onTarjetaClick(Articulo articulo);
     }
 
     public void setOnItemClickListener(OnItemClickListener listener) {
@@ -57,15 +57,11 @@ public class ResultadoAdapter extends RecyclerView.Adapter<ResultadoAdapter.Resu
         }
 
         holder.btnAñadir.setOnClickListener(v -> {
-            if (listener != null) {
-                listener.onAñadirClick(articulo);
-            }
+            if (listener != null) listener.onAñadirClick(articulo);
         });
 
         holder.itemView.setOnClickListener(v -> {
-            Intent intent = new Intent(v.getContext(), VistaPreviaActivity.class);
-            intent.putExtra("articulo_extra", articulo);
-            v.getContext().startActivity(intent);
+            if (listener != null) listener.onTarjetaClick(articulo);
         });
     }
 

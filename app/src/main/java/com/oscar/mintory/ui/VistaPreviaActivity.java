@@ -28,12 +28,14 @@ public class VistaPreviaActivity extends AppCompatActivity {
 
         ImageView img = findViewById(R.id.imgPreviaCaratula);
         TextView txtTitulo = findViewById(R.id.txtPreviaTitulo);
+        TextView txtAutor = findViewById(R.id.txtPreviaAutor);
         TextView txtDesc = findViewById(R.id.txtPreviaDescripcion);
         Button btnAnadir = findViewById(R.id.btnAnadirColeccion);
         Button btnVolver = findViewById(R.id.btnVolverLista);
 
         if (articulo != null) {
             txtTitulo.setText(articulo.getTitulo());
+            txtAutor.setText(articulo.getAutorODesarrolladora());
             txtDesc.setText(articulo.getDescripcion());
             Glide.with(this)
                     .load(articulo.getCaratulaUrl())
