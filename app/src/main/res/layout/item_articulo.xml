@@ -41,19 +41,35 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="2dp"
             android:text="Autor / Desarrolladora"
             android:textSize="14sp"
+            android:textStyle="italic"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/imgCaratula"
             app:layout_constraintTop_toBottomOf="@+id/txtTitulo" />
+
+        <TextView
+            android:id="@+id/txtDescripcionBreve"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="Breve descripción del libro o videojuego extraída de la web..."
+            android:textColor="#757575"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/imgCaratula"
+            app:layout_constraintTop_toBottomOf="@+id/txtAutor" />
 
         <TextView
             android:id="@+id/txtEstado"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="8dp"
             android:background="#D1C4E9"
             android:paddingHorizontal="8dp"
             android:paddingVertical="4dp"
@@ -62,21 +78,19 @@
             android:textSize="12sp"
             android:textStyle="bold"
             app:layout_constraintStart_toEndOf="@+id/imgCaratula"
-            app:layout_constraintTop_toBottomOf="@+id/txtAutor" />
-
-        <RatingBar
-            android:id="@+id/rbValoracionLista"
-            style="?android:attr/ratingBarStyleSmall"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:isIndicator="true"
-            android:numStars="5"
-            android:progressTint="#FFD700"
-            android:stepSize="0.5"
-            app:layout_constraintBottom_toBottomOf="@+id/txtEstado"
-            app:layout_constraintStart_toEndOf="@+id/txtEstado"
-            app:layout_constraintTop_toTopOf="@+id/txtEstado" />
+            app:layout_constraintTop_toBottomOf="@+id/txtDescripcionBreve" /> <RatingBar
+        android:id="@+id/rbValoracionLista"
+        style="?android:attr/ratingBarStyleSmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:isIndicator="true"
+        android:numStars="5"
+        android:progressTint="#FFD700"
+        android:stepSize="0.5"
+        app:layout_constraintBottom_toBottomOf="@+id/txtEstado"
+        app:layout_constraintStart_toEndOf="@+id/txtEstado"
+        app:layout_constraintTop_toTopOf="@+id/txtEstado" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

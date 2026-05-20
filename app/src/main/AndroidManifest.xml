@@ -34,8 +34,13 @@
         <activity
             android:name=".ui.DetalleArticuloActivity"
             android:exported="false" />
+
         <activity
             android:name=".ui.AddArticuloActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.VistaPreviaActivity"
             android:exported="false" />
 
     </application>

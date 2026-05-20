@@ -17,7 +17,7 @@ import com.oscar.mintory.model.Articulo;
 public class DetalleArticuloActivity extends AppCompatActivity {
 
     private ImageView imgCaratula;
-    private TextView txtTitulo, txtAutor;
+    private TextView txtTitulo, txtAutor, txtDescripcion;
     private RatingBar ratingBar;
     private Spinner spinnerEstado;
     private Button btnGuardar;
@@ -37,6 +37,7 @@ public class DetalleArticuloActivity extends AppCompatActivity {
         imgCaratula = findViewById(R.id.imgDetalleCaratula);
         txtTitulo = findViewById(R.id.txtDetalleTitulo);
         txtAutor = findViewById(R.id.txtDetalleAutor);
+        txtDescripcion = findViewById(R.id.txtDetalleDescripcion); // Enlazado
         ratingBar = findViewById(R.id.ratingBarValoracion);
         spinnerEstado = findViewById(R.id.spinnerEstado);
         btnGuardar = findViewById(R.id.btnGuardarCambios);
@@ -65,6 +66,9 @@ public class DetalleArticuloActivity extends AppCompatActivity {
         txtTitulo.setText(articuloActual.getTitulo());
         txtAutor.setText(articuloActual.getAutorODesarrolladora());
         ratingBar.setRating(articuloActual.getValoracion());
+
+        String desc = articuloActual.getDescripcion();
+        txtDescripcion.setText((desc != null && !desc.isEmpty()) ? desc : "No hay descripción disponible.");
 
         // Cargamos la imagen con Glide
         Glide.with(this)

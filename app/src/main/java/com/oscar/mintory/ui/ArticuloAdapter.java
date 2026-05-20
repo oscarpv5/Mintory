@@ -45,6 +45,13 @@ public class ArticuloAdapter extends RecyclerView.Adapter<ArticuloAdapter.Articu
         holder.txtEstado.setText(articuloActual.getEstado());
         holder.rbValoracion.setRating(articuloActual.getValoracion());
 
+        String desc = articuloActual.getDescripcion();
+        if (desc != null && !desc.trim().isEmpty()) {
+            holder.txtDescripcionBreve.setText(desc);
+        } else {
+            holder.txtDescripcionBreve.setText("Sin descripción disponible.");
+        }
+
         Glide.with(holder.itemView.getContext())
                 .load(articuloActual.getCaratulaUrl())
                 .placeholder(android.R.drawable.ic_menu_gallery)
@@ -106,6 +113,7 @@ public class ArticuloAdapter extends RecyclerView.Adapter<ArticuloAdapter.Articu
         private TextView txtEstado;
         private ImageView imgCaratula;
         private RatingBar rbValoracion;
+        private TextView txtDescripcionBreve;
 
         public ArticuloHolder(View itemView) {
             super(itemView);
@@ -114,6 +122,7 @@ public class ArticuloAdapter extends RecyclerView.Adapter<ArticuloAdapter.Articu
             txtEstado = itemView.findViewById(R.id.txtEstado);
             imgCaratula = itemView.findViewById(R.id.imgCaratula);
             rbValoracion = itemView.findViewById(R.id.rbValoracionLista);
+            txtDescripcionBreve = itemView.findViewById(R.id.txtDescripcionBreve);
         }
     }
 }

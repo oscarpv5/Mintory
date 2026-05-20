@@ -18,10 +18,10 @@ public class Articulo implements Serializable {
     private float valoracion;
     private String estado;
     private String tipo;
-
     private String userId;
+    private String descripcion;
 
-    public Articulo(String titulo, String autorODesarrolladora, String anioPublicacion, String caratulaUrl, String fechaAdquisicion, float valoracion, String estado, String tipo, String userId) {
+    public Articulo(String titulo, String autorODesarrolladora, String anioPublicacion, String caratulaUrl, String fechaAdquisicion, float valoracion, String estado, String tipo, String userId, String descripcion) {
         this.titulo = titulo;
         this.autorODesarrolladora = autorODesarrolladora;
         this.anioPublicacion = anioPublicacion;
@@ -31,6 +31,7 @@ public class Articulo implements Serializable {
         this.estado = estado;
         this.tipo = tipo;
         this.userId = userId;
+        this.descripcion = descripcion;
     }
 
     // Getters y Setters
@@ -54,4 +55,6 @@ public class Articulo implements Serializable {
     public void setTipo(String tipo) { this.tipo = tipo; }
     public String getUserId() { return userId; }
     public void setUserId(String userId) { this.userId = userId; }
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
 }

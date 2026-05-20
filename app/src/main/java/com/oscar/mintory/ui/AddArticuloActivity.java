@@ -129,7 +129,11 @@ public class AddArticuloActivity extends AppCompatActivity {
                         String fecha = (item.volumeInfo.publishedDate != null) ? item.volumeInfo.publishedDate : "N/A";
                         String imagen = (item.volumeInfo.imageLinks != null) ? item.volumeInfo.imageLinks.thumbnail.replace("http:", "https:") : "";
 
-                        Articulo nuevoLibro = new Articulo(titulo, autor, fecha, imagen, "Hoy", 0.0f, "Pendiente", "Libro", userId);
+                        // NUEVO: Intentamos capturar la descripción de la web
+                        String descripcion = (item.volumeInfo.description != null) ? item.volumeInfo.description : "Sin descripción disponible.";
+
+                        // NUEVO: Añadimos la variable descripcion al final del constructor
+                        Articulo nuevoLibro = new Articulo(titulo, autor, fecha, imagen, "Hoy", 0.0f, "Pendiente", "Libro", userId, descripcion);
                         listaResultados.add(nuevoLibro);
                     }
                     resultadoAdapter.setResultados(listaResultados);
@@ -164,7 +168,11 @@ public class AddArticuloActivity extends AppCompatActivity {
                         String fecha = (item.released != null) ? item.released : "N/A";
                         String imagen = (item.background_image != null) ? item.background_image : "";
 
-                        Articulo nuevoJuego = new Articulo(titulo, desarrolladora, fecha, imagen, "Hoy", 0.0f, "Pendiente", "Videojuego", userId);
+                        // NUEVO: La búsqueda rápida de RAWG no devuelve descripción, ponemos un texto por defecto
+                        String descripcion = "Sin descripción disponible.";
+
+                        // NUEVO: Añadimos la variable descripcion al final del constructor
+                        Articulo nuevoJuego = new Articulo(titulo, desarrolladora, fecha, imagen, "Hoy", 0.0f, "Pendiente", "Videojuego", userId, descripcion);
                         listaResultados.add(nuevoJuego);
                     }
                     resultadoAdapter.setResultados(listaResultados);

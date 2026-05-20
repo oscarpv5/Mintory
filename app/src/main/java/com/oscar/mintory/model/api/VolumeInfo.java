@@ -6,4 +6,5 @@ public class VolumeInfo {
     public List<String> authors;
     public String publishedDate;
     public ImageLinks imageLinks;
+    public String description;
 }
