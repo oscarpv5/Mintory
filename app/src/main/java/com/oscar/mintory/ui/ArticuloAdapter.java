@@ -4,7 +4,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.RatingBar; // NUEVO IMPORT
+import android.widget.RatingBar;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -40,19 +40,16 @@ public class ArticuloAdapter extends RecyclerView.Adapter<ArticuloAdapter.Articu
     public void onBindViewHolder(@NonNull ArticuloHolder holder, int position) {
         Articulo articuloActual = listaArticulos.get(position);
 
-        // Rellenamos los textos
         holder.txtTitulo.setText(articuloActual.getTitulo());
         holder.txtAutor.setText(articuloActual.getAutorODesarrolladora());
         holder.txtEstado.setText(articuloActual.getEstado());
         holder.rbValoracion.setRating(articuloActual.getValoracion());
 
-        // Usamos la librería Glide para descargar y mostrar la carátula
         Glide.with(holder.itemView.getContext())
                 .load(articuloActual.getCaratulaUrl())
                 .placeholder(android.R.drawable.ic_menu_gallery)
                 .into(holder.imgCaratula);
 
-        // Configuramos qué pasa cuando hacemos clic en toda la tarjeta (itemView)
         holder.itemView.setOnClickListener(v -> {
             int posicionActual = holder.getAdapterPosition();
             if (listener != null && posicionActual != RecyclerView.NO_POSITION) {
@@ -75,21 +72,26 @@ public class ArticuloAdapter extends RecyclerView.Adapter<ArticuloAdapter.Articu
         this.listaArticulos = new ArrayList<>(articulos);
         notifyDataSetChanged();
     }
-    public void filtrar(String textoBusqueda, String categoria) {
+    public void filtrar(String textoBusqueda, String categoria, String estado, float estrellasMinimas) {
         List<Articulo> listaFiltrada = new ArrayList<>();
 
         String busquedaSegura = (textoBusqueda != null) ? textoBusqueda.toLowerCase() : "";
         String categoriaSegura = (categoria != null) ? categoria : "Todos";
+        String estadoSeguro = (estado != null) ? estado : "Todos";
 
         for (Articulo articulo : listaCompleta) {
             String tituloArticulo = (articulo.getTitulo() != null) ? articulo.getTitulo().toLowerCase() : "";
             String tipoArticulo = (articulo.getTipo() != null) ? articulo.getTipo() : "";
+            String estadoArticulo = (articulo.getEstado() != null) ? articulo.getEstado() : "";
 
             boolean coincideTexto = tituloArticulo.contains(busquedaSegura);
             boolean coincideCategoria = categoriaSegura.equalsIgnoreCase("Todos") ||
                     tipoArticulo.trim().equalsIgnoreCase(categoriaSegura.trim());
+            boolean coincideEstado = estadoSeguro.equalsIgnoreCase("Todos") ||
+                    estadoArticulo.trim().equalsIgnoreCase(estadoSeguro.trim());
+            boolean coincideEstrellas = articulo.getValoracion() >= estrellasMinimas;
 
-            if (coincideTexto && coincideCategoria) {
+            if (coincideTexto && coincideCategoria && coincideEstado && coincideEstrellas) {
                 listaFiltrada.add(articulo);
             }
         }
