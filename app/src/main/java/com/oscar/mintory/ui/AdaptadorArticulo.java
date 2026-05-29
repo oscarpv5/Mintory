@@ -14,53 +14,53 @@ import com.oscar.mintory.model.Articulo;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ArticuloAdapter extends RecyclerView.Adapter<ArticuloAdapter.ArticuloHolder> {
+public class AdaptadorArticulo extends RecyclerView.Adapter<AdaptadorArticulo.ArticuloViewHolder> {
 
     private List<Articulo> listaArticulos = new ArrayList<>();
     private List<Articulo> listaCompleta = new ArrayList<>();
-    private OnItemClickListener listener;
+    private EscuchadorClicArticulo escuchador;
 
-    public interface OnItemClickListener {
-        void onItemClick(Articulo articulo);
+    public interface EscuchadorClicArticulo {
+        void alHacerClic(Articulo articulo);
     }
 
-    public void setOnItemClickListener(OnItemClickListener listener) {
-        this.listener = listener;
+    public void establecerEscuchadorClic(EscuchadorClicArticulo escuchador) {
+        this.escuchador = escuchador;
     }
 
     @NonNull
     @Override
-    public ArticuloHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View itemView = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_articulo, parent, false);
-        return new ArticuloHolder(itemView);
+    public ArticuloViewHolder onCreateViewHolder(@NonNull ViewGroup padre, int tipoVista) {
+        View vistaItem = LayoutInflater.from(padre.getContext())
+                .inflate(R.layout.item_articulo, padre, false);
+        return new ArticuloViewHolder(vistaItem);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull ArticuloHolder holder, int position) {
-        Articulo articuloActual = listaArticulos.get(position);
+    public void onBindViewHolder(@NonNull ArticuloViewHolder contenedor, int posicion) {
+        Articulo articuloActual = listaArticulos.get(posicion);
 
-        holder.txtTitulo.setText(articuloActual.getTitulo());
-        holder.txtAutor.setText(articuloActual.getAutorODesarrolladora());
-        holder.txtEstado.setText(articuloActual.getEstado());
-        holder.rbValoracion.setRating(articuloActual.getValoracion());
+        contenedor.txtTitulo.setText(articuloActual.getTitulo());
+        contenedor.txtAutor.setText(articuloActual.getAutorODesarrolladora());
+        contenedor.txtEstado.setText(articuloActual.getEstado());
+        contenedor.rbValoracion.setRating(articuloActual.getValoracion());
 
-        String desc = articuloActual.getDescripcion();
-        if (desc != null && !desc.trim().isEmpty()) {
-            holder.txtDescripcionBreve.setText(desc);
+        String descripcion = articuloActual.getDescripcion();
+        if (descripcion != null && !descripcion.trim().isEmpty()) {
+            contenedor.txtDescripcionBreve.setText(descripcion);
         } else {
-            holder.txtDescripcionBreve.setText("Sin descripción disponible.");
+            contenedor.txtDescripcionBreve.setText("Sin descripción disponible.");
         }
 
-        Glide.with(holder.itemView.getContext())
+        Glide.with(contenedor.itemView.getContext())
                 .load(articuloActual.getCaratulaUrl())
                 .placeholder(android.R.drawable.ic_menu_gallery)
-                .into(holder.imgCaratula);
+                .into(contenedor.imgCaratula);
 
-        holder.itemView.setOnClickListener(v -> {
-            int posicionActual = holder.getAdapterPosition();
-            if (listener != null && posicionActual != RecyclerView.NO_POSITION) {
-                listener.onItemClick(listaArticulos.get(posicionActual));
+        contenedor.itemView.setOnClickListener(vista -> {
+            int posicionActual = contenedor.getAdapterPosition();
+            if (escuchador != null && posicionActual != RecyclerView.NO_POSITION) {
+                escuchador.alHacerClic(listaArticulos.get(posicionActual));
             }
         });
     }
@@ -70,15 +70,16 @@ public class ArticuloAdapter extends RecyclerView.Adapter<ArticuloAdapter.Articu
         return listaArticulos.size();
     }
 
-    public Articulo getArticuloEn(int posicion) {
+    public Articulo obtenerArticuloEn(int posicion) {
         return listaArticulos.get(posicion);
     }
 
-    public void setArticulos(List<Articulo> articulos) {
+    public void establecerArticulos(List<Articulo> articulos) {
         this.listaCompleta = new ArrayList<>(articulos);
         this.listaArticulos = new ArrayList<>(articulos);
         notifyDataSetChanged();
     }
+
     public void filtrar(String textoBusqueda, String categoria, String estado, float estrellasMinimas) {
         List<Articulo> listaFiltrada = new ArrayList<>();
 
@@ -107,7 +108,7 @@ public class ArticuloAdapter extends RecyclerView.Adapter<ArticuloAdapter.Articu
         notifyDataSetChanged();
     }
 
-    class ArticuloHolder extends RecyclerView.ViewHolder {
+    class ArticuloViewHolder extends RecyclerView.ViewHolder {
         private TextView txtTitulo;
         private TextView txtAutor;
         private TextView txtEstado;
@@ -115,14 +116,14 @@ public class ArticuloAdapter extends RecyclerView.Adapter<ArticuloAdapter.Articu
         private RatingBar rbValoracion;
         private TextView txtDescripcionBreve;
 
-        public ArticuloHolder(View itemView) {
-            super(itemView);
-            txtTitulo = itemView.findViewById(R.id.txtTitulo);
-            txtAutor = itemView.findViewById(R.id.txtAutor);
-            txtEstado = itemView.findViewById(R.id.txtEstado);
-            imgCaratula = itemView.findViewById(R.id.imgCaratula);
-            rbValoracion = itemView.findViewById(R.id.rbValoracionLista);
-            txtDescripcionBreve = itemView.findViewById(R.id.txtDescripcionBreve);
+        public ArticuloViewHolder(View vistaItem) {
+            super(vistaItem);
+            txtTitulo = vistaItem.findViewById(R.id.txtTitulo);
+            txtAutor = vistaItem.findViewById(R.id.txtAutor);
+            txtEstado = vistaItem.findViewById(R.id.txtEstado);
+            imgCaratula = vistaItem.findViewById(R.id.imgCaratula);
+            rbValoracion = vistaItem.findViewById(R.id.rbValoracionLista);
+            txtDescripcionBreve = vistaItem.findViewById(R.id.txtDescripcionBreve);
         }
     }
 }

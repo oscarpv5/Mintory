@@ -21,11 +21,12 @@ public interface ArticuloDao {
     @Delete
     void eliminar(Articulo articulo);
 
-    @Query("SELECT * FROM articulos WHERE userId = :userId ORDER BY titulo ASC")
-    LiveData<List<Articulo>> obtenerTodos(String userId);
+    @Query("SELECT * FROM articulos WHERE userId = :idUsuario ORDER BY titulo ASC")
+    LiveData<List<Articulo>> obtenerTodos(String idUsuario);
 
-    @Query("SELECT * FROM articulos WHERE estado = :estadoFiltro AND userId = :userId")
-    LiveData<List<Articulo>> obtenerPorEstado(String estadoFiltro, String userId);
-    @Query("SELECT COUNT(*) FROM articulos WHERE titulo = :titulo AND userId = :userId")
-    int comprobarSiExiste(String titulo, String userId);
+    @Query("SELECT * FROM articulos WHERE estado = :estadoFiltro AND userId = :idUsuario")
+    LiveData<List<Articulo>> obtenerPorEstado(String estadoFiltro, String idUsuario);
+
+    @Query("SELECT COUNT(*) FROM articulos WHERE titulo = :titulo AND userId = :idUsuario")
+    int comprobarSiExiste(String titulo, String idUsuario);
 }

@@ -3,6 +3,7 @@ package com.oscar.mintory.model;
 import java.io.Serializable;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
+import androidx.room.ColumnInfo;
 
 @Entity(tableName = "articulos")
 public class Articulo implements Serializable {
@@ -18,10 +19,12 @@ public class Articulo implements Serializable {
     private float valoracion;
     private String estado;
     private String tipo;
-    private String userId;
+    @ColumnInfo(name = "userId")
+    private String idUsuario;
+
     private String descripcion;
 
-    public Articulo(String titulo, String autorODesarrolladora, String anioPublicacion, String caratulaUrl, String fechaAdquisicion, float valoracion, String estado, String tipo, String userId, String descripcion) {
+    public Articulo(String titulo, String autorODesarrolladora, String anioPublicacion, String caratulaUrl, String fechaAdquisicion, float valoracion, String estado, String tipo, String idUsuario, String descripcion) {
         this.titulo = titulo;
         this.autorODesarrolladora = autorODesarrolladora;
         this.anioPublicacion = anioPublicacion;
@@ -30,11 +33,10 @@ public class Articulo implements Serializable {
         this.valoracion = valoracion;
         this.estado = estado;
         this.tipo = tipo;
-        this.userId = userId;
+        this.idUsuario = idUsuario;
         this.descripcion = descripcion;
     }
 
-    // Getters y Setters
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
     public String getTitulo() { return titulo; }
@@ -53,8 +55,8 @@ public class Articulo implements Serializable {
     public void setEstado(String estado) { this.estado = estado; }
     public String getTipo() { return tipo; }
     public void setTipo(String tipo) { this.tipo = tipo; }
-    public String getUserId() { return userId; }
-    public void setUserId(String userId) { this.userId = userId; }
+    public String getIdUsuario() { return idUsuario; }
+    public void setIdUsuario(String idUsuario) { this.idUsuario = idUsuario; }
     public String getDescripcion() { return descripcion; }
     public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
 }

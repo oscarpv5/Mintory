@@ -15,7 +15,7 @@
         android:theme="@style/Theme.Mintory">
 
         <activity
-            android:name=".ui.LoginActivity"
+            android:name=".ui.IniciarSesionActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -24,11 +24,11 @@
         </activity>
 
         <activity
-            android:name=".ui.RegisterActivity"
+            android:name=".ui.RegistroActivity"
             android:exported="false" />
 
         <activity
-            android:name=".ui.MainActivity"
+            android:name=".ui.PrincipalActivity"
             android:exported="false" />
 
         <activity
@@ -36,7 +36,7 @@
             android:exported="false" />
 
         <activity
-            android:name=".ui.AddArticuloActivity"
+            android:name=".ui.AgregarArticuloActivity"
             android:exported="false" />
 
         <activity

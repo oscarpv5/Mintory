@@ -5,42 +5,42 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-import com.oscar.mintory.data.ArticuloRepository;
+import com.oscar.mintory.data.RepositorioArticulo;
 import com.oscar.mintory.model.Articulo;
 import java.util.List;
 
 public class ArticuloViewModel extends AndroidViewModel {
 
-    private ArticuloRepository repository;
+    private RepositorioArticulo repositorio;
     private LiveData<List<Articulo>> todosLosArticulos;
 
-    public ArticuloViewModel(Application application) {
-        super(application);
-        repository = new ArticuloRepository(application);
+    public ArticuloViewModel(Application aplicacion) {
+        super(aplicacion);
+        repositorio = new RepositorioArticulo(aplicacion);
 
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        String userId = (user != null) ? user.getUid() : "";
+        FirebaseUser usuarioActual = FirebaseAuth.getInstance().getCurrentUser();
+        String idUsuario = (usuarioActual != null) ? usuarioActual.getUid() : "";
 
-        todosLosArticulos = repository.getTodosLosArticulos(userId);
+        todosLosArticulos = repositorio.obtenerTodosLosArticulos(idUsuario);
     }
 
-    public LiveData<List<Articulo>> getTodosLosArticulos() {
+    public LiveData<List<Articulo>> obtenerTodosLosArticulos() {
         return todosLosArticulos;
     }
 
-    public void insertar(Articulo articulo, ArticuloRepository.InsercionCallback callback) {
-        repository.insertar(articulo, callback);
+    public void insertar(Articulo articulo, RepositorioArticulo.CallbackInsercion callback) {
+        repositorio.insertar(articulo, callback);
     }
 
     public void insertar(Articulo articulo) {
-        repository.insertar(articulo, null);
+        repositorio.insertar(articulo, null);
     }
 
     public void eliminar(Articulo articulo) {
-        repository.eliminar(articulo);
+        repositorio.eliminar(articulo);
     }
 
     public void actualizar(Articulo articulo) {
-        repository.actualizar(articulo);
+        repositorio.actualizar(articulo);
     }
 }

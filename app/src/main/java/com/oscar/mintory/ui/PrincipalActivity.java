@@ -21,11 +21,11 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.oscar.mintory.R;
 import com.oscar.mintory.model.Articulo;
 
-public class MainActivity extends AppCompatActivity {
+public class PrincipalActivity extends AppCompatActivity {
 
     private ArticuloViewModel articuloViewModel;
-    private ArticuloAdapter adapter;
-    private Button btnLogout;
+    private AdaptadorArticulo adaptador;
+    private Button btnCerrarSesion;
 
     private String textoBusquedaActual = "";
     private String categoriaActual = "Todos";
@@ -35,14 +35,14 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_principal);
 
-        btnLogout = findViewById(R.id.btnLogout);
-        btnLogout.setOnClickListener(v -> {
+        btnCerrarSesion = findViewById(R.id.btnLogout);
+        btnCerrarSesion.setOnClickListener(vista -> {
             FirebaseAuth.getInstance().signOut();
-            Intent intent = new Intent(MainActivity.this, LoginActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
+            Intent intento = new Intent(PrincipalActivity.this, IniciarSesionActivity.class);
+            intento.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intento);
             finish();
         });
 
@@ -50,50 +50,49 @@ public class MainActivity extends AppCompatActivity {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setHasFixedSize(true);
 
-        adapter = new ArticuloAdapter();
-        recyclerView.setAdapter(adapter);
+        adaptador = new AdaptadorArticulo();
+        recyclerView.setAdapter(adaptador);
 
-        adapter.setOnItemClickListener(articuloClicado -> {
-            Intent intent = new Intent(MainActivity.this, DetalleArticuloActivity.class);
-            intent.putExtra("articulo_extra", articuloClicado);
-            startActivity(intent);
+        adaptador.establecerEscuchadorClic(articuloClicado -> {
+            Intent intento = new Intent(PrincipalActivity.this, DetalleArticuloActivity.class);
+            intento.putExtra("articulo_extra", articuloClicado);
+            startActivity(intento);
         });
 
         articuloViewModel = new ViewModelProvider(this).get(ArticuloViewModel.class);
-        articuloViewModel.getTodosLosArticulos().observe(this, articulos -> {
-            adapter.setArticulos(articulos);
+        articuloViewModel.obtenerTodosLosArticulos().observe(this, articulos -> {
+            adaptador.establecerArticulos(articulos);
             aplicarFiltros();
         });
 
-        SearchView searchView = findViewById(R.id.searchView);
-        ChipGroup chipGroup = findViewById(R.id.chipGroupFiltros);
+        SearchView barraBusqueda = findViewById(R.id.searchView);
+        ChipGroup grupoChipsFiltros = findViewById(R.id.chipGroupFiltros);
         Spinner spinnerEstado = findViewById(R.id.spinnerEstado);
         Spinner spinnerEstrellas = findViewById(R.id.spinnerEstrellas);
 
         String[] opcionesEstado = {"Todos", "Terminado", "En curso", "Pendiente"};
-        ArrayAdapter<String> adapterEstado = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, opcionesEstado);
-        spinnerEstado.setAdapter(adapterEstado);
+        ArrayAdapter<String> adaptadorEstado = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, opcionesEstado);
+        spinnerEstado.setAdapter(adaptadorEstado);
 
         String[] opcionesEstrellas = {"Todos", "5 Estrellas", "4 o más", "3 o más", "2 o más", "1 o más"};
-        ArrayAdapter<String> adapterEstrellas = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, opcionesEstrellas);
-        spinnerEstrellas.setAdapter(adapterEstrellas);
+        ArrayAdapter<String> adaptadorEstrellas = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, opcionesEstrellas);
+        spinnerEstrellas.setAdapter(adaptadorEstrellas);
 
-        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+        barraBusqueda.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
-            public boolean onQueryTextSubmit(String query) { return false; }
+            public boolean onQueryTextSubmit(String consulta) { return false; }
 
             @Override
-            public boolean onQueryTextChange(String newText) {
-                textoBusquedaActual = newText;
+            public boolean onQueryTextChange(String nuevoTexto) {
+                textoBusquedaActual = nuevoTexto;
                 aplicarFiltros();
                 return true;
             }
         });
 
-        // Chips
-        chipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            if (!checkedIds.isEmpty()) {
-                int idSeleccionado = checkedIds.get(0);
+        grupoChipsFiltros.setOnCheckedStateChangeListener((grupo, idsMarcados) -> {
+            if (!idsMarcados.isEmpty()) {
+                int idSeleccionado = idsMarcados.get(0);
                 if (idSeleccionado == R.id.chipTodos) categoriaActual = "Todos";
                 else if (idSeleccionado == R.id.chipLibros) categoriaActual = "Libro";
                 else if (idSeleccionado == R.id.chipJuegos) categoriaActual = "Videojuego";
@@ -103,18 +102,18 @@ public class MainActivity extends AppCompatActivity {
 
         spinnerEstado.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                estadoActual = opcionesEstado[position];
+            public void onItemSelected(AdapterView<?> padre, View vista, int posicion, long id) {
+                estadoActual = opcionesEstado[posicion];
                 aplicarFiltros();
             }
             @Override
-            public void onNothingSelected(AdapterView<?> parent) {}
+            public void onNothingSelected(AdapterView<?> padre) {}
         });
 
         spinnerEstrellas.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                switch(position) {
+            public void onItemSelected(AdapterView<?> padre, View vista, int posicion, long id) {
+                switch(posicion) {
                     case 0: estrellasMinimasActual = 0f; break;
                     case 1: estrellasMinimasActual = 5f; break;
                     case 2: estrellasMinimasActual = 4f; break;
@@ -125,32 +124,32 @@ public class MainActivity extends AppCompatActivity {
                 aplicarFiltros();
             }
             @Override
-            public void onNothingSelected(AdapterView<?> parent) {}
+            public void onNothingSelected(AdapterView<?> padre) {}
         });
 
-        configurarSwipeToDelete(recyclerView);
-        FloatingActionButton fabAdd = findViewById(R.id.fabAdd);
-        fabAdd.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, AddArticuloActivity.class)));
+        configurarDeslizarParaBorrar(recyclerView);
+        FloatingActionButton fabAñadir = findViewById(R.id.fabAdd);
+        fabAñadir.setOnClickListener(vista -> startActivity(new Intent(PrincipalActivity.this, AgregarArticuloActivity.class)));
     }
 
     private void aplicarFiltros() {
-        if (adapter != null) {
-            adapter.filtrar(textoBusquedaActual, categoriaActual, estadoActual, estrellasMinimasActual);
+        if (adaptador != null) {
+            adaptador.filtrar(textoBusquedaActual, categoriaActual, estadoActual, estrellasMinimasActual);
         }
     }
-    private void configurarSwipeToDelete(RecyclerView recyclerView) {
+    private void configurarDeslizarParaBorrar(RecyclerView recyclerView) {
         new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT) {
             @Override
-            public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, @NonNull RecyclerView.ViewHolder target) {
+            public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder contenedorAbajo, @NonNull RecyclerView.ViewHolder contenedorDestino) {
                 return false;
             }
 
             @Override
-            public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
-                int posicion = viewHolder.getAdapterPosition();
-                Articulo articuloABorrar = adapter.getArticuloEn(posicion);
+            public void onSwiped(@NonNull RecyclerView.ViewHolder contenedor, int direccion) {
+                int posicion = contenedor.getAdapterPosition();
+                Articulo articuloABorrar = adaptador.obtenerArticuloEn(posicion);
                 articuloViewModel.eliminar(articuloABorrar);
-                Toast.makeText(MainActivity.this, "Artículo eliminado", Toast.LENGTH_SHORT).show();
+                Toast.makeText(PrincipalActivity.this, "Artículo eliminado", Toast.LENGTH_SHORT).show();
             }
         }).attachToRecyclerView(recyclerView);
     }

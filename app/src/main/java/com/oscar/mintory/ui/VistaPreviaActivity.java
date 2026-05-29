@@ -10,7 +10,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.bumptech.glide.Glide;
 import com.oscar.mintory.R;
 import com.oscar.mintory.model.Articulo;
-import com.oscar.mintory.data.ArticuloRepository;
+import com.oscar.mintory.data.RepositorioArticulo;
 
 public class VistaPreviaActivity extends AppCompatActivity {
 
@@ -26,38 +26,38 @@ public class VistaPreviaActivity extends AppCompatActivity {
 
         articulo = (Articulo) getIntent().getSerializableExtra("articulo_extra");
 
-        ImageView img = findViewById(R.id.imgPreviaCaratula);
+        ImageView imagenCaratula = findViewById(R.id.imgPreviaCaratula);
         TextView txtTitulo = findViewById(R.id.txtPreviaTitulo);
         TextView txtAutor = findViewById(R.id.txtPreviaAutor);
-        TextView txtDesc = findViewById(R.id.txtPreviaDescripcion);
-        Button btnAnadir = findViewById(R.id.btnAnadirColeccion);
+        TextView txtDescripcion = findViewById(R.id.txtPreviaDescripcion);
+        Button btnAñadir = findViewById(R.id.btnAnadirColeccion);
         Button btnVolver = findViewById(R.id.btnVolverLista);
 
         if (articulo != null) {
             txtTitulo.setText(articulo.getTitulo());
             txtAutor.setText(articulo.getAutorODesarrolladora());
-            txtDesc.setText(articulo.getDescripcion());
+            txtDescripcion.setText(articulo.getDescripcion());
             Glide.with(this)
                     .load(articulo.getCaratulaUrl())
                     .placeholder(android.R.drawable.ic_menu_gallery)
-                    .into(img);
+                    .into(imagenCaratula);
         }
 
-        btnAnadir.setOnClickListener(v -> {
-            articuloViewModel.insertar(articulo, new ArticuloRepository.InsercionCallback() {
+        btnAñadir.setOnClickListener(vista -> {
+            articuloViewModel.insertar(articulo, new RepositorioArticulo.CallbackInsercion() {
                 @Override
-                public void onExito() {
+                public void enExito() {
                     Toast.makeText(VistaPreviaActivity.this, "Añadido a la colección", Toast.LENGTH_SHORT).show();
                     finish();
                 }
 
                 @Override
-                public void onDuplicado() {
+                public void enDuplicado() {
                     Toast.makeText(VistaPreviaActivity.this, "Ya lo tienes guardado", Toast.LENGTH_SHORT).show();
                 }
             });
         });
 
-        btnVolver.setOnClickListener(v -> finish());
+        btnVolver.setOnClickListener(vista -> finish());
     }
 }

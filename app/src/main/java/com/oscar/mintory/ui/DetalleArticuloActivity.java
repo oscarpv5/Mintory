@@ -41,10 +41,10 @@ public class DetalleArticuloActivity extends AppCompatActivity {
         btnGuardar = findViewById(R.id.btnGuardarCambios);
         btnVolver = findViewById(R.id.btnVolverSinGuardar);
 
-        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this,
+        ArrayAdapter<CharSequence> adaptador = ArrayAdapter.createFromResource(this,
                 R.array.estados_array, android.R.layout.simple_spinner_item);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerEstado.setAdapter(adapter);
+        adaptador.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerEstado.setAdapter(adaptador);
 
         articuloActual = (Articulo) getIntent().getSerializableExtra("articulo_extra");
 
@@ -52,8 +52,8 @@ public class DetalleArticuloActivity extends AppCompatActivity {
             rellenarDatos();
         }
 
-        btnGuardar.setOnClickListener(v -> guardarCambios());
-        btnVolver.setOnClickListener(v -> finish());
+        btnGuardar.setOnClickListener(vista -> guardarCambios());
+        btnVolver.setOnClickListener(vista -> finish());
     }
 
     private void rellenarDatos() {
@@ -61,8 +61,8 @@ public class DetalleArticuloActivity extends AppCompatActivity {
         txtAutor.setText(articuloActual.getAutorODesarrolladora());
         ratingBar.setRating(articuloActual.getValoracion());
 
-        String desc = articuloActual.getDescripcion();
-        txtDescripcion.setText((desc != null && !desc.isEmpty()) ? desc : "No hay descripción disponible.");
+        String descripcion = articuloActual.getDescripcion();
+        txtDescripcion.setText((descripcion != null && !descripcion.isEmpty()) ? descripcion : "No hay descripción disponible.");
 
         Glide.with(this)
                 .load(articuloActual.getCaratulaUrl())
@@ -70,9 +70,9 @@ public class DetalleArticuloActivity extends AppCompatActivity {
                 .into(imgCaratula);
 
         String estadoActual = articuloActual.getEstado();
-        ArrayAdapter adapter = (ArrayAdapter) spinnerEstado.getAdapter();
-        int position = adapter.getPosition(estadoActual);
-        spinnerEstado.setSelection(position);
+        ArrayAdapter adaptador = (ArrayAdapter) spinnerEstado.getAdapter();
+        int posicion = adaptador.getPosition(estadoActual);
+        spinnerEstado.setSelection(posicion);
     }
 
     private void guardarCambios() {
