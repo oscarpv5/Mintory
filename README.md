@@ -14,13 +14,13 @@ Este proyecto constituye el **Proyecto de Fin de Ciclo (PFC)** para el Grado Sup
 ## 🗂️ Índice
 
 * [Estado del Proyecto](#-estado-del-proyecto)
-* [Funcionalidades Principales](#funcionalidades-principales)
-* [Arquitectura y Tecnologías](#arquitectura-y-tecnologías)
-* [Estructura del Proyecto](#estructura-del-proyecto)
-* [Requisitos del Sistema](#requisitos-del-sistema)
-* [Instalación y Configuración para Desarrollo](#instalación-y-configuración-para-desarrollo)
-* [Próximos Pasos (Roadmap)](#próximos-pasos-roadmap)
-* [Autor](#autor)
+* [Funcionalidades Principales](#-funcionalidades-principales)
+* [Arquitectura y Tecnologías](#-arquitectura-y-tecnologías)
+* [Estructura del Proyecto](#-estructura-del-proyecto)
+* [Requisitos del Sistema](#-requisitos-del-sistema)
+* [Instalación y Configuración para Desarrollo](#-instalación-y-configuración-para-desarrollo)
+* [Próximos Pasos (Roadmap)](#-próximos-pasos-roadmap)
+* [Autor](#-autor)
 
 ---
 
