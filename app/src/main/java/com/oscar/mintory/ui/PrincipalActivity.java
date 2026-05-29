@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.Spinner;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.auth.FirebaseAuth;
 import com.oscar.mintory.R;
@@ -25,8 +26,7 @@ public class PrincipalActivity extends AppCompatActivity {
 
     private ArticuloViewModel articuloViewModel;
     private AdaptadorArticulo adaptador;
-    private Button btnCerrarSesion;
-
+    private ImageButton btnCerrarSesion;
     private String textoBusquedaActual = "";
     private String categoriaActual = "Todos";
     private String estadoActual = "Todos";
@@ -128,7 +128,7 @@ public class PrincipalActivity extends AppCompatActivity {
         });
 
         configurarDeslizarParaBorrar(recyclerView);
-        FloatingActionButton fabAñadir = findViewById(R.id.fabAdd);
+        ExtendedFloatingActionButton fabAñadir = findViewById(R.id.fabAdd);
         fabAñadir.setOnClickListener(vista -> startActivity(new Intent(PrincipalActivity.this, AgregarArticuloActivity.class)));
     }
 

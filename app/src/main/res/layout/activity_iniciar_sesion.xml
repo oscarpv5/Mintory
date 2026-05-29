@@ -5,32 +5,33 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="24dp"
-    android:background="#F5F5F5"
+    android:padding="32dp"
+    android:background="#FAFAFA"
     tools:context=".ui.IniciarSesionActivity">
 
     <TextView
         android:id="@+id/txtLogTitulo"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="80dp"
-        android:text="¡Bienvenid@s a Mintory!"
-        android:textSize="32sp"
+        android:layout_marginTop="64dp"
+        android:text="Bienvenid@s a Mintory"
+        android:textSize="28sp"
         android:textStyle="bold"
-        android:textColor="#212121"
+        android:textColor="#121212"
+        android:gravity="center"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/txtLogSubtitulo"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="Inicia sesión para acceder a la app de los coleccionistas"
-        android:textSize="14sp"
+        android:text="Tu colección de libros y videojuegos, siempre contigo."
+        android:textSize="16sp"
         android:textColor="#757575"
-        android:textAlignment="center"
+        android:gravity="center"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/txtLogTitulo" />
@@ -40,12 +41,12 @@
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="40dp"
+        android:layout_marginTop="48dp"
         android:hint="Correo electrónico"
-        app:boxCornerRadiusTopStart="12dp"
-        app:boxCornerRadiusTopEnd="12dp"
-        app:boxCornerRadiusBottomStart="12dp"
-        app:boxCornerRadiusBottomEnd="12dp"
+        app:boxCornerRadiusTopStart="16dp"
+        app:boxCornerRadiusTopEnd="16dp"
+        app:boxCornerRadiusBottomStart="16dp"
+        app:boxCornerRadiusBottomEnd="16dp"
         app:layout_constraintTop_toBottomOf="@+id/txtLogSubtitulo">
 
         <com.google.android.material.textfield.TextInputEditText
@@ -63,10 +64,10 @@
         android:layout_marginTop="16dp"
         android:hint="Contraseña"
         app:passwordToggleEnabled="true"
-        app:boxCornerRadiusTopStart="12dp"
-        app:boxCornerRadiusTopEnd="12dp"
-        app:boxCornerRadiusBottomStart="12dp"
-        app:boxCornerRadiusBottomEnd="12dp"
+        app:boxCornerRadiusTopStart="16dp"
+        app:boxCornerRadiusTopEnd="16dp"
+        app:boxCornerRadiusBottomStart="16dp"
+        app:boxCornerRadiusBottomEnd="16dp"
         app:layout_constraintTop_toBottomOf="@+id/layoutLogEmail">
 
         <com.google.android.material.textfield.TextInputEditText
@@ -79,21 +80,23 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLogin"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="32dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="40dp"
         android:text="Iniciar Sesión"
         android:textSize="16sp"
-        app:cornerRadius="12dp"
+        android:textStyle="bold"
+        android:backgroundTint="#00897B"
+        app:cornerRadius="16dp"
         app:layout_constraintTop_toBottomOf="@+id/layoutLogPassword" />
 
     <TextView
         android:id="@+id/txtIrARegistro"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
+        android:layout_marginBottom="32dp"
         android:text="¿No tienes cuenta? Regístrate aquí"
-        android:textColor="#1976D2"
-        android:textSize="14sp"
+        android:textColor="#00897B"
+        android:textSize="15sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
