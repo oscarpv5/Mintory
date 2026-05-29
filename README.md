@@ -13,7 +13,7 @@ Este proyecto constituye el **Proyecto de Fin de Ciclo (PFC)** para el Grado Sup
 
 ## 🗂️ Índice
 
-* [Estado del Proyecto](#estado-del-proyecto)
+* [Estado del Proyecto](#-estado-del-proyecto)
 * [Funcionalidades Principales](#funcionalidades-principales)
 * [Arquitectura y Tecnologías](#arquitectura-y-tecnologías)
 * [Estructura del Proyecto](#estructura-del-proyecto)
