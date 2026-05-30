@@ -32,6 +32,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+// Pantalla para buscar y añadir nuevos artículos desde las APIs (Google Books o RAWG)
 public class AgregarArticuloActivity extends AppCompatActivity {
 
     private TextInputEditText etBuscador;
@@ -41,6 +42,7 @@ public class AgregarArticuloActivity extends AppCompatActivity {
     private AdaptadorResultado adaptadorResultados;
     private ArticuloViewModel articuloViewModel;
 
+    // Almacena temporalmente los IDs de RAWG para pedir detalles extra si el usuario hace clic
     private Map<Articulo, Integer> mapaIdsJuegos = new HashMap<>();
 
     @Override
@@ -77,6 +79,7 @@ public class AgregarArticuloActivity extends AppCompatActivity {
             }
         });
 
+        // Lanza la búsqueda según el tipo seleccionado (Libro o Videojuego)
         btnBuscar.setOnClickListener(vista -> {
             String consulta = etBuscador.getText().toString().trim();
             if (!consulta.isEmpty()) {
@@ -99,6 +102,7 @@ public class AgregarArticuloActivity extends AppCompatActivity {
         return true;
     }
 
+    // Dirige el flujo evaluando si es necesario hacer una segunda petición para traer más datos del juego
     private void procesarAccion(Articulo articulo, boolean directoAñadir) {
         if (mapaIdsJuegos.containsKey(articulo)) {
             int idJuego = mapaIdsJuegos.get(articulo);
@@ -108,6 +112,7 @@ public class AgregarArticuloActivity extends AppCompatActivity {
         }
     }
 
+    // Pide detalles extra (como desarrolladora y sinopsis) a la API de RAWG antes de proceder
     private void obtenerDetallesJuego(int idJuego, Articulo articulo, boolean directoAñadir) {
         String claveApi = "c3741dbe6d7d4c66a82df4e756959492";
 
@@ -134,6 +139,7 @@ public class AgregarArticuloActivity extends AppCompatActivity {
         });
     }
 
+    // Inserta directamente en la BBDD o navega a la Vista Previa
     private void ejecutarAccionFinal(Articulo articulo, boolean directoAñadir) {
         if (directoAñadir) {
             articuloViewModel.insertar(articulo, new RepositorioArticulo.CallbackInsercion() {
@@ -155,6 +161,7 @@ public class AgregarArticuloActivity extends AppCompatActivity {
         }
     }
 
+    // Ejecuta la petición GET a Google Books
     private void buscarLibros(String consulta) {
         String claveApi = "AIzaSyBoyyOvzMga634-mcMRpMWjegFyaUYD6ZQ";
         mapaIdsJuegos.clear();
@@ -190,6 +197,7 @@ public class AgregarArticuloActivity extends AppCompatActivity {
         });
     }
 
+    // Ejecuta la petición GET a RAWG
     private void buscarVideojuegos(String consulta) {
         String claveApi = "c3741dbe6d7d4c66a82df4e756959492";
         mapaIdsJuegos.clear();

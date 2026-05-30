@@ -22,11 +22,14 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.oscar.mintory.R;
 import com.oscar.mintory.model.Articulo;
 
+// Pantalla principal (Home) que muestra el inventario personal del usuario
 public class PrincipalActivity extends AppCompatActivity {
 
     private ArticuloViewModel articuloViewModel;
     private AdaptadorArticulo adaptador;
     private ImageButton btnCerrarSesion;
+
+    // Variables de estado para recordar los filtros aplicados en la lista
     private String textoBusquedaActual = "";
     private String categoriaActual = "Todos";
     private String estadoActual = "Todos";
@@ -59,6 +62,7 @@ public class PrincipalActivity extends AppCompatActivity {
             startActivity(intento);
         });
 
+        // Observa la BBDD; cualquier cambio se refleja automáticamente en la lista
         articuloViewModel = new ViewModelProvider(this).get(ArticuloViewModel.class);
         articuloViewModel.obtenerTodosLosArticulos().observe(this, articulos -> {
             adaptador.establecerArticulos(articulos);
@@ -137,6 +141,8 @@ public class PrincipalActivity extends AppCompatActivity {
             adaptador.filtrar(textoBusquedaActual, categoriaActual, estadoActual, estrellasMinimasActual);
         }
     }
+
+    // Configura el gesto de arrastrar (swipe) para eliminar el registro usando la BBDD
     private void configurarDeslizarParaBorrar(RecyclerView recyclerView) {
         new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT) {
             @Override

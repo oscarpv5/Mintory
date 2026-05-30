@@ -10,6 +10,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
 import com.oscar.mintory.R;
 
+// Actividad para gestionar el acceso de los usuarios a la app mediante Firebase Authentication
 public class IniciarSesionActivity extends AppCompatActivity {
 
     private TextInputEditText etCorreo, etContrasena;
@@ -25,6 +26,7 @@ public class IniciarSesionActivity extends AppCompatActivity {
 
         autenticacion = FirebaseAuth.getInstance();
 
+        // Por seguridad, desconecta al usuario si ha llegado a esta pantalla
         autenticacion.signOut();
 
         etCorreo = findViewById(R.id.etLogEmail);
@@ -36,6 +38,7 @@ public class IniciarSesionActivity extends AppCompatActivity {
             startActivity(new Intent(IniciarSesionActivity.this, RegistroActivity.class));
         });
 
+        // Valida e inicia sesión consultando a Firebase
         btnLogin.setOnClickListener(vista -> {
             String correo = etCorreo.getText().toString().trim();
             String contrasena = etContrasena.getText().toString().trim();

@@ -9,6 +9,7 @@ import com.oscar.mintory.data.RepositorioArticulo;
 import com.oscar.mintory.model.Articulo;
 import java.util.List;
 
+// Intermediario entre la Vista (UI) y el Repositorio de datos para preservar el estado ante rotaciones de pantalla
 public class ArticuloViewModel extends AndroidViewModel {
 
     private RepositorioArticulo repositorio;
@@ -18,6 +19,7 @@ public class ArticuloViewModel extends AndroidViewModel {
         super(aplicacion);
         repositorio = new RepositorioArticulo(aplicacion);
 
+        // Limita los datos observados a los que pertenecen únicamente al usuario logueado
         FirebaseUser usuarioActual = FirebaseAuth.getInstance().getCurrentUser();
         String idUsuario = (usuarioActual != null) ? usuarioActual.getUid() : "";
 

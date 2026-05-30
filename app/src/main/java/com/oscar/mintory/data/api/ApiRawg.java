@@ -7,13 +7,17 @@ import retrofit2.http.GET;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
 
+// Interfaz de Retrofit para definir los endpoints de la API de videojuegos RAWG
 public interface ApiRawg {
+
+    // Realiza una petición GET para buscar videojuegos por nombre
     @GET("games")
     Call<RespuestaRawg> buscarVideojuegos(
             @Query("key") String claveApi,
             @Query("search") String consulta
     );
 
+    // Realiza una petición GET para obtener los detalles de un videojuego concreto usando su ID
     @GET("games/{id}")
     Call<RespuestaDetalleVideojuego> obtenerDetallesVideojuego(
             @Path("id") int id,

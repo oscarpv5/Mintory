@@ -7,6 +7,7 @@ import android.os.Looper;
 import androidx.appcompat.app.AppCompatActivity;
 import com.oscar.mintory.R;
 
+// Primera pantalla en cargar, diseñada para mostrar la marca antes de que comience el login
 public class SplashActivity extends AppCompatActivity {
 
     @Override
@@ -18,6 +19,7 @@ public class SplashActivity extends AppCompatActivity {
             getSupportActionBar().hide();
         }
 
+        // Retrasa el Intent hacia el login para que se luzca la pantalla de carga (4.5 segundos)
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             Intent intent = new Intent(SplashActivity.this, IniciarSesionActivity.class);
             startActivity(intent);

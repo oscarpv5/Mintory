@@ -1,6 +1,8 @@
 package com.oscar.mintory.model.api;
+
 import com.google.gson.annotations.SerializedName;
 
+// Representa los datos básicos de un videojuego devueltos en la búsqueda de RAWG
 public class ItemVideojuego {
     @SerializedName("id")
     public int id;

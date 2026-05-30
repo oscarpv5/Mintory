@@ -14,6 +14,7 @@ import com.bumptech.glide.Glide;
 import com.oscar.mintory.R;
 import com.oscar.mintory.model.Articulo;
 
+// Pantalla para ver y editar los detalles de un artículo ya guardado en la colección
 public class DetalleArticuloActivity extends AppCompatActivity {
 
     private ImageView imgCaratula;
@@ -46,6 +47,7 @@ public class DetalleArticuloActivity extends AppCompatActivity {
         adaptador.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerEstado.setAdapter(adaptador);
 
+        // Recupera el objeto Articulo enviado a través del Intent al hacer clic en el RecyclerView
         articuloActual = (Articulo) getIntent().getSerializableExtra("articulo_extra");
 
         if (articuloActual != null) {
@@ -56,6 +58,7 @@ public class DetalleArticuloActivity extends AppCompatActivity {
         btnVolver.setOnClickListener(vista -> finish());
     }
 
+    // Pinta la interfaz con la información previa que tiene el artículo
     private void rellenarDatos() {
         txtTitulo.setText(articuloActual.getTitulo());
         txtAutor.setText(articuloActual.getAutorODesarrolladora());
@@ -75,6 +78,7 @@ public class DetalleArticuloActivity extends AppCompatActivity {
         spinnerEstado.setSelection(posicion);
     }
 
+    // Aplica las modificaciones en el estado y valoración a la BBDD a través del ViewModel
     private void guardarCambios() {
         articuloActual.setValoracion(ratingBar.getRating());
         articuloActual.setEstado(spinnerEstado.getSelectedItem().toString());

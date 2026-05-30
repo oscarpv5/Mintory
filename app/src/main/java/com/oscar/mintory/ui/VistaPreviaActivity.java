@@ -12,6 +12,7 @@ import com.oscar.mintory.R;
 import com.oscar.mintory.model.Articulo;
 import com.oscar.mintory.data.RepositorioArticulo;
 
+// Pantalla para revisar la información de un producto API antes de confirmar su almacenamiento local
 public class VistaPreviaActivity extends AppCompatActivity {
 
     private ArticuloViewModel articuloViewModel;
@@ -24,6 +25,7 @@ public class VistaPreviaActivity extends AppCompatActivity {
 
         articuloViewModel = new ViewModelProvider(this).get(ArticuloViewModel.class);
 
+        // Recibe los datos pasados desde los resultados de búsqueda del AgregarArticuloActivity
         articulo = (Articulo) getIntent().getSerializableExtra("articulo_extra");
 
         ImageView imagenCaratula = findViewById(R.id.imgPreviaCaratula);
@@ -43,6 +45,7 @@ public class VistaPreviaActivity extends AppCompatActivity {
                     .into(imagenCaratula);
         }
 
+        // Inserta definitivamente el artículo en la base de datos de Room
         btnAñadir.setOnClickListener(vista -> {
             articuloViewModel.insertar(articulo, new RepositorioArticulo.CallbackInsercion() {
                 @Override

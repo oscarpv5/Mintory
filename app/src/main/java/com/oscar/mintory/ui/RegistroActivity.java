@@ -10,6 +10,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
 import com.oscar.mintory.R;
 
+// Actividad para registrar a nuevos usuarios en la plataforma de Firebase
 public class RegistroActivity extends AppCompatActivity {
 
     private TextInputEditText etCorreo, etContrasena, etConfirmarContrasena;
@@ -33,6 +34,7 @@ public class RegistroActivity extends AppCompatActivity {
 
         txtIrALogin.setOnClickListener(vista -> finish());
 
+        // Valida que el formato sea correcto y crea el perfil en la BBDD de Auth
         btnRegistrar.setOnClickListener(vista -> {
             String correo = etCorreo.getText().toString().trim();
             String contrasena = etContrasena.getText().toString().trim();

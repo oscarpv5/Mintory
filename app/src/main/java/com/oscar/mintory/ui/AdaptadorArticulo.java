@@ -14,12 +14,14 @@ import com.oscar.mintory.model.Articulo;
 import java.util.ArrayList;
 import java.util.List;
 
+// Adaptador principal para mostrar la colección de artículos guardados en la base de datos
 public class AdaptadorArticulo extends RecyclerView.Adapter<AdaptadorArticulo.ArticuloViewHolder> {
 
     private List<Articulo> listaArticulos = new ArrayList<>();
     private List<Articulo> listaCompleta = new ArrayList<>();
     private EscuchadorClicArticulo escuchador;
 
+    // Interfaz para manejar los clics en los elementos de la lista
     public interface EscuchadorClicArticulo {
         void alHacerClic(Articulo articulo);
     }
@@ -31,6 +33,7 @@ public class AdaptadorArticulo extends RecyclerView.Adapter<AdaptadorArticulo.Ar
     @NonNull
     @Override
     public ArticuloViewHolder onCreateViewHolder(@NonNull ViewGroup padre, int tipoVista) {
+        // Infla el diseño XML de cada elemento de la lista
         View vistaItem = LayoutInflater.from(padre.getContext())
                 .inflate(R.layout.item_articulo, padre, false);
         return new ArticuloViewHolder(vistaItem);
@@ -40,6 +43,7 @@ public class AdaptadorArticulo extends RecyclerView.Adapter<AdaptadorArticulo.Ar
     public void onBindViewHolder(@NonNull ArticuloViewHolder contenedor, int posicion) {
         Articulo articuloActual = listaArticulos.get(posicion);
 
+        // Rellena las vistas con los datos correspondientes al artículo
         contenedor.txtTitulo.setText(articuloActual.getTitulo());
         contenedor.txtAutor.setText(articuloActual.getAutorODesarrolladora());
         contenedor.txtEstado.setText(articuloActual.getEstado());
@@ -52,6 +56,7 @@ public class AdaptadorArticulo extends RecyclerView.Adapter<AdaptadorArticulo.Ar
             contenedor.txtDescripcionBreve.setText("Sin descripción disponible.");
         }
 
+        // Carga la carátula desde la URL usando la librería Glide
         Glide.with(contenedor.itemView.getContext())
                 .load(articuloActual.getCaratulaUrl())
                 .placeholder(android.R.drawable.ic_menu_gallery)
@@ -74,12 +79,14 @@ public class AdaptadorArticulo extends RecyclerView.Adapter<AdaptadorArticulo.Ar
         return listaArticulos.get(posicion);
     }
 
+    // Actualiza la lista completa de artículos al recibir nuevos datos del ViewModel
     public void establecerArticulos(List<Articulo> articulos) {
         this.listaCompleta = new ArrayList<>(articulos);
         this.listaArticulos = new ArrayList<>(articulos);
         notifyDataSetChanged();
     }
 
+    // Filtra la lista en base a la búsqueda, categoría, estado y valoración mínima
     public void filtrar(String textoBusqueda, String categoria, String estado, float estrellasMinimas) {
         List<Articulo> listaFiltrada = new ArrayList<>();
 
@@ -108,6 +115,7 @@ public class AdaptadorArticulo extends RecyclerView.Adapter<AdaptadorArticulo.Ar
         notifyDataSetChanged();
     }
 
+    // Clase que enlaza las vistas del layout para reutilizarlas y optimizar memoria
     class ArticuloViewHolder extends RecyclerView.ViewHolder {
         private TextView txtTitulo;
         private TextView txtAutor;

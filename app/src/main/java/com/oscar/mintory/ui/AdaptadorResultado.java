@@ -14,11 +14,13 @@ import com.oscar.mintory.model.Articulo;
 import java.util.ArrayList;
 import java.util.List;
 
+// Adaptador para mostrar los resultados devueltos por las búsquedas en las APIs externas
 public class AdaptadorResultado extends RecyclerView.Adapter<AdaptadorResultado.ResultadoViewHolder> {
 
     private List<Articulo> resultados = new ArrayList<>();
     private EscuchadorClicItem escuchador;
 
+    // Define los dos posibles flujos: añadir directamente o abrir la vista previa
     public interface EscuchadorClicItem {
         void alHacerClicAñadir(Articulo articulo);
         void alHacerClicTarjeta(Articulo articulo);
@@ -56,10 +58,12 @@ public class AdaptadorResultado extends RecyclerView.Adapter<AdaptadorResultado.
             contenedor.imgCaratula.setImageResource(android.R.drawable.ic_menu_gallery);
         }
 
+        // Evento para el botón rápido de "Añadir"
         contenedor.btnAñadir.setOnClickListener(vista -> {
             if (escuchador != null) escuchador.alHacerClicAñadir(articulo);
         });
 
+        // Evento para tocar en cualquier otra parte de la tarjeta y ver la vista previa
         contenedor.itemView.setOnClickListener(vista -> {
             if (escuchador != null) escuchador.alHacerClicTarjeta(articulo);
         });

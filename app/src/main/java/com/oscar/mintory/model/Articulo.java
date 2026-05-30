@@ -5,9 +5,11 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 import androidx.room.ColumnInfo;
 
+// Define la tabla "articulos" en la base de datos local de Room
 @Entity(tableName = "articulos")
 public class Articulo implements Serializable {
 
+    // Clave primaria autogenerada para identificar cada registro de forma única
     @PrimaryKey(autoGenerate = true)
     private int id;
 
@@ -19,11 +21,14 @@ public class Articulo implements Serializable {
     private float valoracion;
     private String estado;
     private String tipo;
+
+    // Relaciona el artículo con el ID del usuario actual de Firebase
     @ColumnInfo(name = "userId")
     private String idUsuario;
 
     private String descripcion;
 
+    // Constructor completo para inicializar un artículo antes de guardarlo
     public Articulo(String titulo, String autorODesarrolladora, String anioPublicacion, String caratulaUrl, String fechaAdquisicion, float valoracion, String estado, String tipo, String idUsuario, String descripcion) {
         this.titulo = titulo;
         this.autorODesarrolladora = autorODesarrolladora;
