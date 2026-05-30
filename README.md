@@ -80,4 +80,6 @@ Si deseas clonar y compilar este proyecto en Android Studio:
 
 ## 👨‍💻 Autor
 
-**Óscar Pillado Villaverde** *Desarrollado como proyecto de cierre para evidenciar los conocimientos de arquitectura de software, persistencia de datos e integración de APIs adquiridos durante el ciclo formativo en Desarrollo de Aplicaciones Multiplataforma (DAM).*
+**Óscar Pillado Villaverde**
+
+*Desarrollado como proyecto de cierre para evidenciar los conocimientos de arquitectura de software, persistencia de datos e integración de APIs adquiridos durante el ciclo formativo en Desarrollo de Aplicaciones Multiplataforma (DAM).*
